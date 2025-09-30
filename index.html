@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odd Even Checker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f4f4f9;
+            margin: 0;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .container {
+            background: #fff;
+            padding: 20px;
+            max-width: 400px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        input {
+            padding: 10px;
+            width: 80%;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #4cafef;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            color: white;
+        }
+
+        button:hover {
+            background: #2196f3;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Odd / Even Checker</h1>
+    <div class="container">
+        <input type="number" id="numberInput" placeholder="Enter a number" />
+        <br />
+        <button onclick="checkEvenOdd()">Check</button>
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function isEven(number) {
+            return number % 2 === 0;
+        }
+
+        function checkEvenOdd() {
+            const num = document.getElementById("numberInput").value;
+            const result = document.getElementById("result");
+
+            if (num === "") {
+                result.textContent = "⚠️ Please enter a number!";
+                result.style.color = "red";
+                return;
+            }
+
+            if (isEven(num)) {
+                result.textContent = num + " is Even ✅";
+                result.style.color = "green";
+            } else {
+                result.textContent = num + " is Odd ❌";
+                result.style.color = "blue";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
